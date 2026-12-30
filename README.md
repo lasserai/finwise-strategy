@@ -1,5 +1,4 @@
-# FinWise, A Product-Led Growth Strategy
-
+# FinWise, A Product-Led Growth Strategy, by LR
 > _(one-line growth thesis)_
 
 _Your name · Product Experimentation · date_
