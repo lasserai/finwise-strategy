@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinWise onboarding prototype</title>
+<meta name="claude:search" content="Clickable onboarding prototype for FinWise, a fictional cash-flow tool for small businesses. In three screens a person signs up, types three figures and sees how many weeks their cash will last, then picks one thing to do and watches the answer update. Green and yellow, mobile-friendly. A cash runway calculator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#14251d;--soft:#4a5d53;--green:#0a6b42;--mint:#e4f3ea;--sun:#ffcf3f;--line:#c4d6cb;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);color-scheme:light;font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.025em;font-weight:700;margin:0;text-wrap:balance}
+h1:focus{outline:none}
+h2{font-size:22px;line-height:1.25;margin:0;font-weight:600}
+p{margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px}
+.btn{font-family:inherit;font-weight:600;font-size:17px;line-height:1;min-height:52px;padding:0 24px;border-radius:12px;border:0;background:var(--green);color:#fff;cursor:pointer}
+.btn:hover{background:#075233}
+.link{font-family:inherit;font-weight:500;font-size:16px;line-height:1.4;min-height:44px;padding:0;border:0;background:none;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #1b63d8;outline-offset:3px}
+label{font-weight:600;display:block}
+input{font-family:inherit;font-weight:500;font-size:20px;line-height:1.2;width:100%;min-height:54px;border:2px solid var(--line);border-radius:12px;padding:0 14px;color:var(--ink);background:#fff}
+input[aria-invalid=true]{border-color:var(--red)}
+.err{color:var(--red);font-size:16px;font-weight:500}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
+.logo{font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--green)}
+.step{color:var(--soft);font-size:16px}
+.note{color:var(--soft);font-size:15px;padding-block:28px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top"><span class="logo">FinWise</span><span class="step" id="step">Step 1 of 3</span></header>
+
+<style>
+.join{background:var(--green);color:#fff}
+.join .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px;align-items:center;padding-block:64px}
+.join form{display:grid;gap:12px;margin-top:28px;max-width:440px}
+.join .lead{font-size:20px;margin-top:16px;max-width:34ch}
+.join .btn{background:var(--sun);color:var(--ink)}.join .btn:hover{background:#ffe08a}
+.join .err{color:#fff;background:#8f1c14;padding:8px 12px;border-radius:8px}
+.join small{font-size:15px;color:#d8efe2}
+.peek{background:var(--sun);color:var(--ink);border-radius:22px;padding:28px}
+.peek b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:6px 0 18px}
+.peek svg{display:block;width:100%;height:auto}
+</style>
+<main>
+<section class="join" id="s1"><div class="wrap">
+<div>
+<h1 tabindex="-1">Will your cash last?</h1>
+<p class="lead">Find out in about two minutes. All you need is three rough numbers.</p>
+<form id="f1" novalidate>
+<label for="email">Work email</label>
+<input id="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com">
+<p class="err" id="e1" role="alert" hidden>Enter an email address, like you@yourbusiness.com.</p>
+<button class="btn">Start my free trial</button>
+<small>No credit card needed.</small>
+</form>
+</div>
+<div class="peek" aria-hidden="true"><span>Example answer</span><b>Your cash may run short in about 3 weeks</b>
+<svg viewBox="0 0 400 170"><path d="M10 25 135 105 390 105" fill="none"/><path d="M10 105H390" stroke="#14251d" stroke-width="2" stroke-dasharray="3 7"/><path d="M10 25 135 105" stroke="#14251d" stroke-width="6" stroke-linecap="round"/><path d="M135 105 230 165" stroke="#b3261e" stroke-width="6" stroke-linecap="round"/><circle cx="135" cy="105" r="11" fill="#b3261e" stroke="#ffcf3f" stroke-width="4"/></svg></div>
+</div></section>
+
+<style>
+.nums .wrap{max-width:620px;padding-block:36px 12px}
+.nums form{display:grid;gap:22px;margin-top:28px}
+.nums .lead{color:var(--soft);font-size:19px;margin-top:12px}
+.money{position:relative}.money i{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px;color:var(--soft)}.money input{padding-left:38px}
+.field{display:grid;gap:6px}.hint{color:var(--soft);font-size:16px}
+.alt{display:flex;flex-wrap:wrap;gap:4px 28px}
+</style>
+<section class="nums" id="s2" hidden><div class="wrap">
+<h1 tabindex="-1">Three rough numbers</h1>
+<p class="lead">A guess is fine. You'll get a first estimate straight away.</p>
+<form id="f2" novalidate>
+<div class="field"><label for="cash">Cash in the bank today</label><div class="money"><i>€</i><input id="cash" inputmode="decimal" autocomplete="off"></div></div>
+<div class="field"><label for="inn">Money coming in per month</label><span class="hint" id="h-in">What customers usually pay you</span><div class="money"><i>€</i><input id="inn" inputmode="decimal" autocomplete="off" aria-describedby="h-in"></div></div>
+<div class="field"><label for="out">Money going out per month</label><span class="hint" id="h-out">Rent, wages, suppliers, tax and everything else</span><div class="money"><i>€</i><input id="out" inputmode="decimal" autocomplete="off" aria-describedby="h-out"></div></div>
+<p class="err" id="e2" role="alert" hidden>Fill in all three amounts using numbers only. Use 0 if there's nothing.</p>
+<button class="btn">Show me my answer</button>
+<div class="alt"><button type="button" class="link" id="bank">Connect a bank account instead</button><button type="button" class="link" id="sample">Use example numbers</button></div>
+<p class="hint" id="filled" role="status" hidden></p>
+</form>
+</div></section>
+
+<style>
+.hero{background:var(--sun);transition:background .4s}
+.hero.ok{background:var(--mint)}
+.hero .wrap{padding-block:40px 28px}
+.tag{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:3px 13px;font-size:15px;font-weight:600;margin-bottom:16px}
+.hero .lead{font-size:20px;margin-top:14px;max-width:56ch}
+.chart{margin-top:24px;height:240px}.chart svg{display:block}.chart text{font:500 14px "Instrument Sans",system-ui,sans-serif;fill:var(--ink)}
+.acts{padding-block:32px 8px}
+.acts .sub{color:var(--soft);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:18px}
+.act{font:inherit;text-align:left;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);padding:18px;cursor:pointer;display:grid;gap:4px;align-content:start}
+.act:hover{border-color:var(--green)}
+.act[aria-pressed=true]{border-color:var(--green);background:var(--mint)}
+.act b{font-size:19px;line-height:1.25}.act span{color:var(--soft);font-size:16px}
+.plan{background:var(--green);color:#fff;border-radius:20px;padding:26px;margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px;align-items:end}
+.plan h2{font-size:27px;line-height:1.15;letter-spacing:-.01em}
+.plan .btn{background:var(--sun);color:var(--ink);width:100%}.plan .btn:hover{background:#ffe08a}
+.plan p{margin-top:8px}
+</style>
+<section id="s3" hidden>
+<div class="hero" id="hero"><div class="wrap">
+<span class="tag">First estimate</span>
+<div aria-live="polite"><h1 tabindex="-1" id="ans"></h1><p class="lead" id="why"></p></div>
+<div class="chart" id="chart"></div>
+</div></div>
+<div class="wrap acts">
+<h2 id="pick">Pick one thing to do about it</h2>
+<p class="sub">See what difference it makes. Amounts are suggestions based on your numbers.</p>
+<div class="grid" id="grid"></div>
+<div class="plan" id="plan" hidden>
+<div aria-live="polite"><h2 id="gain"></h2><p id="next"></p></div>
+<div><div class="field"><label for="amt" id="amtl">Change the amount</label><div class="money"><i>€</i><input id="amt" inputmode="decimal" autocomplete="off"></div></div>
+<button class="btn" id="weekly" style="margin-top:14px">Check this for me every Monday</button><p id="done" role="status" hidden>Done. Your next cash check arrives on Monday.</p></div>
+</div>
+<button class="link" id="edit" style="margin-top:18px">Change my numbers</button>
+</div>
+</section>
+</main>
+<footer class="wrap note">Prototype with a fictional company. Nothing you type is sent or saved, and no emails go out. The estimate spreads your monthly figures evenly and isn't financial advice. <button class="link" id="reset" style="font-size:15px;min-height:0">Start over</button></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const S={step:1,email:'',cash:'',inn:'',out:'',act:null,amt:null,done:false};
+const EX={cash:'4,500',inn:'8,000',out:'14,000'};
+const DAYS=84;
+const num=t=>{const s=String(t).replace(/[\s€,']/g,'');return /^\d+(\.\d+)?$/.test(s)?Number(s):NaN};
+const eur=n=>(n<0?'-':'')+'€'+Math.abs(Math.round(n)).toLocaleString('en-IE');
+const nice=n=>{if(n<50)return 50;const p=10**Math.floor(Math.log10(n)),u=p/2;return Math.round(n/u)*u};
+const ACTS={
+ invoice:{t:'Collect an unpaid invoice',d:a=>`Get ${eur(a)} in this week`,base:()=>num(S.inn)*.25||500,g:a=>`Collecting ${eur(a)}`,n:'Start with the customer who has owed you the longest.'},
+ delay:{t:'Delay a payment by 30 days',d:a=>`Ask a supplier to wait for ${eur(a)}`,base:()=>num(S.out)*.15,g:a=>`Delaying ${eur(a)}`,n:'Ask before the bill is due. You still have to pay it in 30 days.'},
+ cut:{t:'Cut a monthly cost',d:a=>`Spend ${eur(a)} less each month`,base:()=>num(S.out)*.05,g:a=>`Cutting ${eur(a)} a month`,n:'Look at subscriptions and services you no longer use.'}};
+const bal=(d,act,a)=>{let c=num(S.cash)+(num(S.inn)-num(S.out)+(act==='cut'?a:0))*12/365*d;
+ if(act==='invoice')c+=a;if(act==='delay'&&d<30)c+=a;return c};
+const lasts=(act,a)=>{for(let d=0;d<=DAYS*5;d+=.25)if(bal(d,act,a)<0)return d;return Infinity};
+const span=d=>d<1?'today':d<10.5?`in about ${Math.max(1,Math.round(d))} day${Math.round(d)===1?'':'s'}`:`in about ${Math.round(d/7)} weeks`;
+const when=d=>{const t=new Date();t.setDate(t.getDate()+Math.round(d));return t.toLocaleDateString('en-GB',{day:'numeric',month:'long'})};
+
+function show(n,focus){S.step=n;[1,2,3].forEach(i=>$('s'+i).hidden=i!==n);$('step').textContent=`Step ${n} of 3`;
+ if(n===3)answer();if(focus){scrollTo(0,0);$('s'+n).querySelector('h1').focus({preventScroll:true})}}
+function answer(){
+ const a=S.act?S.amt:0,d=lasts(S.act,a),d0=lasts(),net=num(S.inn)-num(S.out),ok=d>DAYS;
+ $('hero').className='hero'+(ok?' ok':'');
+ $('ans').textContent=ok?'You\u2019re covered for at least the next 12 weeks':d<1?'Your cash is running short today':`Your cash may run short ${span(d)}`;
+ $('why').textContent=(ok?`You\u2019d have about ${eur(bal(DAYS,S.act,a))} left in 12 weeks. `:d<1?'':`That\u2019s around ${when(d)}. `)+(net<0?`You\u2019re spending ${eur(-net)} more than you bring in each month.`:net>0?`You\u2019re bringing in ${eur(net)} more than you spend each month.`:'You\u2019re bringing in as much as you spend.');
+ $('pick').textContent=d0>DAYS?'Pick one thing to build a bigger cushion':'Pick one thing to do about it';
+ $('grid').replaceChildren(...Object.entries(ACTS).map(([k,o])=>{const b=document.createElement('button');b.className='act';b.dataset.k=k;b.setAttribute('aria-pressed',S.act===k);
+  const t=document.createElement('b'),s=document.createElement('span');t.textContent=o.t;s.textContent=o.d(S.act===k?S.amt:nice(o.base()));b.append(t,s);b.onclick=()=>{S.act=k;S.amt=nice(o.base());S.done=false;$('amt').value=S.amt.toLocaleString('en-IE');answer();$('grid').querySelector(`[data-k=${k}]`).focus({preventScroll:true});$('plan').scrollIntoView({block:'nearest'})};return b}));
+ $('plan').hidden=!S.act;
+ if(S.act){const o=ACTS[S.act],more=Math.round(d-d0);
+  $('gain').textContent=d0>DAYS?(S.act==='delay'?`${o.g(a)} keeps more cash in hand for 30 days`:`${o.g(a)} leaves you ${eur(bal(DAYS,S.act,a)-bal(DAYS))} better off in 12 weeks`)
+   :d===Infinity?`${o.g(a)} stops your cash from running short`:more<1?`${o.g(a)} makes less than a day\u2019s difference`:`${o.g(a)} gives you about ${more} more day${more===1?'':'s'}`;
+  $('next').textContent=o.n;$('weekly').hidden=S.done;$('done').hidden=!S.done}
+ draw();
+}
+function draw(){
+ const el=$('chart'),W=el.clientWidth,H=240;if(!W||S.step!==3)return;
+ const a=S.act?S.amt:0,days=[...Array(DAYS+1).keys()],A=days.map(d=>bal(d,S.act,a)),B=days.map(d=>bal(d));
+ const hi=Math.max(...A,...B,1),floor=-hi*.45,lo=Math.min(0,Math.max(Math.min(...A,...B),floor));
+ const x=d=>6+d/DAYS*(W-12),y=v=>22+(hi-Math.max(v,lo))/(hi-lo||1)*(H-60);
+ const path=(R,f=()=>true)=>{let s='',on=false;R.forEach((v,d)=>{if(v<lo||!f(d)){on=false;return}s+=(on?'L':'M')+x(d).toFixed(1)+' '+y(v).toFixed(1);on=true});return s};
+ const e=lasts(S.act,a),end=Math.min(e,DAYS);
+ const wk=W<520?[0,4,8,12]:[0,2,4,6,8,10,12];
+ el.innerHTML=`<svg width="${W}" height="${H}" role="img" aria-label="Line chart of your estimated cash over the next 12 weeks">
+ ${S.act?`<path d="${path(B)}" fill="none" stroke="#14251d" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`:''}
+ <path d="M6 ${y(0)}H${W-6}" stroke="#14251d" stroke-width="1.5"/>
+ <path d="${path(A,d=>d>=Math.floor(end))}" fill="none" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/>
+ <path d="${path(A,d=>d<=Math.ceil(end))}" fill="none" stroke="#0a6b42" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ ${e<=DAYS?`<circle cx="${x(e)}" cy="${y(0)}" r="9" fill="#b3261e" stroke="#fff" stroke-width="3"/>`:''}
+ <text x="6" y="14">${eur(A[0])} now</text>
+ ${wk.map(w=>`<text x="${x(w*7)}" y="${H-6}" text-anchor="${w===0?'start':w===12?'end':'middle'}">${w===0?'Today':(w===12||W>=520?'Week ':'Wk ')+w}</text>`).join('')}</svg>`;
+}
+const fill=()=>['email','cash','inn','out'].forEach(k=>$(k).value=S[k]);
+['email','cash','inn','out'].forEach(k=>$(k).addEventListener('input',()=>{S[k]=$(k).value;$(k).removeAttribute('aria-invalid')}));
+$('f1').addEventListener('submit',e=>{e.preventDefault();const ok=/^\S+@\S+\.\S+$/.test(S.email.trim());$('e1').hidden=ok;$('email').setAttribute('aria-invalid',!ok);ok?show(2,true):$('email').focus()});
+$('f2').addEventListener('submit',e=>{e.preventDefault();const bad=['cash','inn','out'].filter(k=>isNaN(num(S[k])));$('e2').hidden=!bad.length;
+ ['cash','inn','out'].forEach(k=>$(k).setAttribute('aria-invalid',bad.includes(k)));if(bad.length)return $(bad[0]).focus();S.act=null;S.done=false;show(3,true)});
+const example=t=>{Object.assign(S,EX);fill();$('e2').hidden=true;['cash','inn','out'].forEach(k=>$(k).removeAttribute('aria-invalid'));$('filled').textContent=t;$('filled').hidden=false};
+$('sample').onclick=()=>example('Example numbers added.');
+$('bank').onclick=()=>example('In the real product, your bank would fill these in. This prototype uses example numbers.');
+$('amt').addEventListener('input',()=>{const v=num($('amt').value);$('amt').setAttribute('aria-invalid',isNaN(v));if(!isNaN(v)){S.amt=v;S.done=false;answer()}});
+$('weekly').onclick=()=>{S.done=true;answer()};
+$('edit').onclick=()=>show(2,true);
+$('reset').onclick=()=>{Object.assign(S,{step:1,email:'',cash:'',inn:'',out:'',act:null,amt:null,done:false});fill();$('filled').hidden=$('e1').hidden=$('e2').hidden=true;show(1,true)};
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+const hot=window.claude?.hot,boot=d=>{if(d&&d.step)Object.assign(S,d);fill();if(S.amt!=null)$('amt').value=S.amt.toLocaleString('en-IE');show(S.step)};
+hot?.snapshot?.(()=>({...S}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
